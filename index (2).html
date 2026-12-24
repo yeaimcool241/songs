@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2b3862">
+<title>Three Songs</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect y='5' width='32' height='22' rx='4' fill='%23e07a5f'/%3E%3Crect x='5' y='11' width='22' height='10' rx='5' fill='%231d2440'/%3E%3Ccircle cx='10' cy='16' r='3.4' fill='%23fbf6ea'/%3E%3Ccircle cx='22' cy='16' r='3.4' fill='%23fbf6ea'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Playpen+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+
+<script>
+/* ============================================================
+   YOUR TWO SUPABASE VALUES
+   Use the PUBLISHABLE key. Never put the secret key in this file.
+   ============================================================ */
+const SUPABASE_URL = "https://xxlipvntyiwkxtapkfbn.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Baive2-ZiQguiIS9x42uvw_INXpHnu8";
+</script>
+
+<style>
+:root{
+  --bg:#2b3862; --bar:#232e52; --line:#56659a; --soft:#cdd4ea;
+  --paper:#fbf6ea; --ink:#1d2440; --quiet:#565c78; --rule:#d9d3c3;
+  --shell:#aab5d6; --coral:#e07a5f; --mustard:#f2bd52; --teal:#4f9d94;
+  --display:"Karantina",Impact,sans-serif;
+  --hand:"Playpen Sans Hebrew","Comic Sans MS",cursive,sans-serif;
+  --stripe:linear-gradient(var(--coral) 0 2px,transparent 2px 3px,var(--mustard) 3px 5px,transparent 5px 6px,var(--teal) 6px 8px);
+  --side:left;
+}
+html[dir=rtl]{--side:right}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#fff;font:400 16px/1.5 var(--hand)}
+button,input,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px}
+h1:focus{outline:none}
+.wrap{max-width:1140px;margin-inline:auto;padding:36px 18px 80px}
+h1,h2{font-family:var(--display);font-weight:700;line-height:.9;margin:0;text-wrap:balance}
+h1{font-size:clamp(3.4rem,13vw,6rem)}
+h2{font-size:clamp(2.3rem,7vw,3rem)}
+.intro{max-width:44ch;margin:12px 0 0;color:var(--soft)}
+.setup{background:var(--mustard);color:var(--ink);padding:12px 16px;border-radius:8px;margin:0 0 24px}
+/* Text keeps its own direction, but every row starts from the same edge. */
+.bidi{text-align:var(--side);min-width:0}
+.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:4;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar-in{max-width:1140px;margin-inline:auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.brand{font:700 1.75rem/1 var(--display);color:#fff;text-decoration:none;margin-inline-end:auto;padding-block:8px}
+.tabs{display:flex;gap:4px}
+.tab,.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-inline:13px;border-radius:99px;color:#fff;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tab{color:var(--soft);font-size:.95rem}
+.tab:hover{color:#fff}
+.tab[aria-current]{background:var(--paper);color:var(--ink);font-weight:600}
+.ghost{background:none;border:1.5px solid var(--line);font-size:.95rem}
+.ghost:hover{background:#3a4977;border-color:var(--soft)}
+
+/* Cassette */
+.tape{background:var(--shell);color:var(--ink);border-radius:12px;padding:6px;scroll-margin-top:90px}
+.label{background:var(--paper);border-radius:8px;padding:8px 14px 6px}
+.top{display:flex;align-items:center;gap:12px;min-height:32px;padding-bottom:6px}
+.stripe{height:8px;background:var(--stripe)}
+.owner{flex:1;font-weight:600;line-height:1.35}
+.window{flex:none;display:flex;justify-content:space-between;align-items:center;width:48px;background:var(--ink);border-radius:99px;padding:3px 4px}
+.reel{width:13px;height:13px;flex:none;transform:rotate(var(--turn,0deg));transition:transform .45s ease-out}
+.tracks{list-style:none;margin:0;padding:0}
+.tracks li{display:flex;gap:12px;align-items:center}
+.tracks li+li{border-top:1.5px solid var(--rule)}
+.num{flex:none;width:1ch;color:var(--quiet)}
+.song-link{flex:1;display:flex;align-items:center;gap:12px;min-width:0;min-height:46px;color:inherit;text-decoration:none;border-radius:6px}
+.song-link>span{flex:1}
+.song-link svg,.play svg{flex:none;width:28px;height:28px}
+.song-link .disc,.play .disc{fill:var(--ink)}
+.song-link:hover .disc,.play:hover .disc{fill:#b84d33}
+.song-link:focus-visible,.play:focus-visible,.who:focus-visible{outline-color:var(--ink);outline-offset:1px}
+.none{margin:0;padding-block:10px;color:var(--quiet)}
+.found{outline:4px solid var(--mustard);outline-offset:3px}
+.fresh{animation:insert .7s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes insert{from{transform:translateY(-60px) rotate(-3deg)}}
+
+/* The tape you are writing on */
+.cols{display:grid;grid-template-columns:minmax(0,1fr);gap:52px;margin-top:32px}
+.cols>*{min-width:0}
+.gate{max-width:420px;margin-top:32px}
+.maker{max-width:460px}
+.big{background:var(--coral);border-radius:18px;padding:10px;box-shadow:0 14px 34px rgba(13,18,40,.45)}
+.big .label{border-radius:11px;padding:16px 20px 12px}
+.big .window{width:66px;padding:5px 6px}
+.big .reel{width:19px;height:19px}
+.big .owner{font-size:1.15rem}
+.badge{flex:none;background:var(--ink);color:#fff;border-radius:99px;padding:3px 11px;font-size:.82rem;font-weight:600;line-height:1.5}
+.big input{flex:1;width:100%;min-width:0;min-height:52px;border:0;background:none;padding:4px;border-radius:6px;text-align:var(--side)}
+.big input::placeholder,.find input::placeholder{color:var(--quiet);opacity:1}
+.big input:focus-visible{outline-color:var(--ink);outline-offset:-2px}
+.big .name{font-weight:600;font-size:1.15rem}
+.go{display:block;width:100%;margin-top:16px;min-height:58px;border:0;border-radius:12px;background:var(--mustard);color:var(--ink);font:700 2.1rem/1 var(--display);cursor:pointer}
+.go:hover{background:#ffd07a}.go:active{transform:translateY(2px)}
+.go:disabled{opacity:.65;cursor:default}
+.msg{margin:12px 0 0}
+.msg.bad{background:var(--paper);color:#9c2414;padding:10px 14px;border-radius:8px}
+.maker>.ghost{margin-top:16px}
+.done p{margin:10px 0 18px;color:var(--soft)}
+
+/* Who's here */
+.grid{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));align-items:start}
+.more{margin-top:22px}
+
+/* All songs */
+.find{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.95rem;color:var(--soft)}
+.field:first-child{flex:1 1 240px}
+.field:last-child{flex:0 1 190px}
+.field input,.field select{width:100%;min-height:50px;border:0;border-radius:10px;background-color:var(--paper);color:var(--ink);font-size:1rem;padding-inline:14px;text-align:var(--side)}
+.count{margin:16px 0 10px;color:var(--soft);min-height:1.5em}
+.sheet{background:var(--shell);border-radius:14px;padding:7px}
+.list{list-style:none;margin:0;padding:4px 18px;background:var(--paper);color:var(--ink);border-radius:9px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding-block:10px}
+.row+.row{border-top:1.5px solid var(--rule)}
+.slot{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--ink);font-weight:600;line-height:1}
+.title{font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;min-width:0}
+.who{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:44px;margin-inline-start:-10px;padding-inline:10px;border:0;border-radius:99px;background:none;color:var(--quiet);font-size:.95rem;cursor:pointer}
+.who span{white-space:nowrap}
+.who b{color:var(--ink);font-weight:600}
+.who:hover{background:#ece4d1}
+.times{background:var(--mustard);color:var(--ink);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:600;white-space:nowrap}
+.play{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+.play svg{width:38px;height:38px}
+
+/* Loading, empty and error */
+.state{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-top:20px}
+.state p{margin:0;max-width:40ch}
+.state .blank{width:132px;background:var(--shell);border-radius:10px;padding:6px}
+.blank>div{background:var(--paper);border-radius:6px;padding:10px 12px}
+.blank .window{width:66px;margin:10px auto 0;padding:5px 6px}
+.blank .reel{width:19px;height:19px}
+.loading .reel{animation:spin 1.6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:480px){
+  .bar-in{gap:2px 6px;padding-inline:14px}
+  .brand{font-size:1.55rem}
+  .tabs{gap:0}
+  .bar .tab,.bar .ghost{padding-inline:10px;font-size:.9rem}
+}
+@media(min-width:900px){
+  .cols{grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:56px;align-items:start}
+  .maker{position:sticky;top:92px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="#/" data-t="brand"></a>
+  <nav class="tabs" id="tabs" hidden>
+    <a class="tab" id="tabTapes" href="#/" data-t="tapes"></a>
+    <a class="tab" id="tabSongs" href="#/songs" data-t="allSongs"></a>
+  </nav>
+  <button class="ghost" id="lang" type="button"></button>
+</div></header>
+
+<main class="wrap">
+  <p class="setup" id="setup" data-t="setup" hidden></p>
+
+  <section id="tapesPage">
+    <h1 id="tapesTitle" tabindex="-1" data-t="title"></h1>
+    <p class="intro" data-t="intro"></p>
+
+    <form id="gate" class="gate" novalidate hidden>
+      <div class="tape big"><div class="label">
+        <div class="top"><input class="name" id="name" maxlength="40" dir="auto" autocomplete="nickname" data-p="name"><div class="window reels"></div></div>
+        <div class="stripe"></div>
+      </div></div>
+      <button class="go" id="join" data-t="join"></button>
+      <p class="msg" id="gateMsg" role="alert"></p>
+    </form>
+
+    <div class="cols" id="app" hidden>
+      <section class="maker">
+        <form id="form" novalidate>
+          <div class="tape big"><div class="label">
+            <div class="top"><div class="owner me bidi cut" dir="auto"></div><span class="badge" data-t="editing"></span><div class="window reels"></div></div>
+            <div class="stripe"></div>
+            <ol class="tracks">
+              <li><span class="num">1</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song1"></li>
+              <li><span class="num">2</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song2"></li>
+              <li><span class="num">3</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song3"></li>
+            </ol>
+          </div></div>
+          <button class="go" id="go" data-t="save"></button>
+          <p class="msg" id="msg" role="alert"></p>
+        </form>
+        <div class="done" id="done" hidden>
+          <h2 data-t="doneTitle"></h2>
+          <p data-t="doneText"></p>
+          <div id="mine"></div>
+        </div>
+        <button class="ghost" id="switch" type="button" data-t="switch"></button>
+      </section>
+
+      <section>
+        <h2 data-t="listTitle"></h2>
+        <div id="tapesState" role="status"></div>
+        <div class="grid" id="grid"></div>
+        <button class="ghost more" id="moreTapes" type="button" data-t="more" hidden></button>
+      </section>
+    </div>
+  </section>
+
+  <section id="songsPage" hidden>
+    <h1 id="songsTitle" tabindex="-1" data-t="allSongs"></h1>
+    <p class="intro" data-t="songsIntro"></p>
+    <div id="songTools" hidden>
+      <div class="find">
+        <label class="field"><span data-t="search"></span><input id="search" type="search" dir="auto" autocomplete="off" data-p="searchHint"></label>
+        <label class="field"><span data-t="sort"></span><select id="sort">
+          <option value="new" data-t="sortNew"></option><option value="user" data-t="sortUser"></option><option value="az" data-t="sortAz"></option>
+        </select></label>
+      </div>
+      <p class="count" id="count" role="status"></p>
+    </div>
+    <div id="songsState" role="status"></div>
+    <div class="sheet" id="sheet" hidden><ul class="list" id="songs"></ul></div>
+    <button class="ghost more" id="moreSongs" type="button" data-t="moreSongs" hidden></button>
+  </section>
+</main>
+
+<script>
+const TEXT = {
+  en:{brand:"Three Songs",tapes:"Tapes",allSongs:"All Songs",title:"Three songs you love",
+    intro:"Enter a username, add up to three favourites in Hebrew or English, and see what everyone else picked.",
+    setup:"Preview mode: Supabase isn't connected yet, so everything is saved only in this browser.",
+    name:"Your username",join:"Come in",joining:"Coming in…",taken:"That username is taken. Try another one.",
+    joinFail:"You weren't added. Check your connection and try again.",gone:"That username was removed from the list. Enter one again.",
+    switch:"Switch user",editing:"Editing",none:"No songs yet",
+    song1:"Song and artist",song2:"Another one, if you like",song3:"And one more",
+    save:"Save my tape",saving:"Saving…",needName:"Write a username first.",needSong:"Write at least one song.",
+    saveFail:"Your tape wasn't saved. Check your connection and try again.",
+    doneTitle:"Your tape is saved",doneText:"Everyone can see it in the list. Tap any song to find it on YouTube.",
+    listTitle:"Who's here",loading:"Loading the tapes…",empty:"Nobody is here yet.",
+    loadFail:"The tapes didn't load. Check your connection.",retry:"Try again",more:"Show more people",
+    songsIntro:"Every song from every tape. Tap a name to see that person's tape.",
+    search:"Search",searchHint:"Song, artist or person",sort:"Sort by",sortNew:"Newest",sortUser:"Person",sortAz:"A to Z",
+    noSongs:"No songs yet. Save a tape and its songs show up here.",goTapes:"Go to Tapes",
+    noMatch:"No songs match your search.",clear:"Clear search",moreSongs:"Show more songs",
+    pickedBy:"Picked by",times:n=>`Picked ${n}x`,track:n=>`Track ${n}`,playSong:s=>`Find ${s} on YouTube`,
+    count:(n,all)=>n===all ? (all===1 ? "1 song" : `${all} songs`) : `${n} of ${all} songs`,other:"עברית"},
+  he:{brand:"שלושה שירים",tapes:"קלטות",allSongs:"כל השירים",title:"שלושה שירים שאהבתם",
+    intro:"בוחרים שם משתמש, מוסיפים עד שלושה שירים אהובים בעברית או באנגלית, ורואים מה כולם בחרו.",
+    setup:"מצב תצוגה מקדימה: Supabase עדיין לא מחובר, ולכן הכול נשמר רק בדפדפן הזה.",
+    name:"שם משתמש",join:"כניסה",joining:"נכנסים…",taken:"שם המשתמש הזה תפוס. נסו שם אחר.",
+    joinFail:"לא הצלחנו להוסיף אותך. בדקו את החיבור ונסו שוב.",gone:"שם המשתמש הזה הוסר מהרשימה. צריך להזין שם שוב.",
+    switch:"החלפת משתמש",editing:"בעריכה",none:"עדיין אין שירים",
+    song1:"שיר ואמן",song2:"עוד אחד, אם בא לך",song3:"ועוד אחד",
+    save:"שמירת הקלטת",saving:"שומר…",needName:"צריך לכתוב שם משתמש.",needSong:"צריך לכתוב לפחות שיר אחד.",
+    saveFail:"הקלטת לא נשמרה. בדקו את החיבור ונסו שוב.",
+    doneTitle:"הקלטת נשמרה",doneText:"כולם יכולים לראות אותה ברשימה. לחיצה על שיר פותחת אותו בחיפוש ביוטיוב.",
+    listTitle:"מי כאן",loading:"טוען את הקלטות…",empty:"אין כאן עדיין אף אחד.",
+    loadFail:"הקלטות לא נטענו. בדקו את החיבור.",retry:"ניסיון נוסף",more:"עוד אנשים",
+    songsIntro:"כל השירים מכל הקלטות. לחיצה על שם מובילה לקלטת של אותו אדם.",
+    search:"חיפוש",searchHint:"שיר, אמן או אדם",sort:"מיון לפי",sortNew:"החדשים ביותר",sortUser:"אדם",sortAz:"א׳ עד ת׳",
+    noSongs:"אין עדיין שירים. שומרים קלטת, והשירים שלה מופיעים כאן.",goTapes:"מעבר לקלטות",
+    noMatch:"אין שירים שמתאימים לחיפוש.",clear:"ניקוי החיפוש",moreSongs:"עוד שירים",
+    pickedBy:"בחירה של",times:n=>n===2 ? "נבחר פעמיים" : `נבחר ${n} פעמים`,track:n=>`שיר מספר ${n}`,playSong:s=>`חיפוש ${s} ביוטיוב`,
+    count:(n,all)=>n===all ? (all===1 ? "שיר אחד" : `${all} שירים`) : `${n} מתוך ${all} שירים`,other:"English"}
+};
+const $ = id => document.getElementById(id);
+const make = (tag,cls,text) => {const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e};
+const store = {
+  get(k){try{return localStorage.getItem(k)}catch{return null}},
+  set(k,v){try{localStorage.setItem(k,v)}catch{}}
+};
+const connected = !SUPABASE_URL.startsWith("PASTE") && !SUPABASE_KEY.startsWith("PASTE");
+const API = SUPABASE_URL.trim().replace(/\/+$/,"").replace(/\/rest\/v1$/,"") + "/rest/v1/";
+const BATCH = 1000, TAPES_STEP = 60, SONGS_STEP = 100;
+let lang = store.get("lang")==="he" ? "he" : "en", msgKey = "", gateKey = "", me = null;
+
+// The one list both pages are drawn from.
+let people = [], status = "loading", loadNo = 0, tapesShown = TAPES_STEP, songsShown = SONGS_STEP;
+let jump = null, found = null, glow;  // the tape to jump to and light up
+
+const REEL = '<svg class="reel" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fbf6ea"/><circle cx="20" cy="20" r="10" fill="#e07a5f"/>' +
+  [0,60,120,180,240,300].map(a=>`<rect x="18.5" y="9" width="3" height="5" fill="#fbf6ea" transform="rotate(${a} 20 20)"/>`).join("") + '</svg>';
+const PLAY = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle class="disc" cx="15" cy="15" r="15"/><path d="M12 9l9 6-9 6z" fill="#fbf6ea"/></svg>';
+document.querySelectorAll(".reels").forEach(w=>w.innerHTML = REEL + REEL);
+
+/* ---------- Data ---------- */
+const preview = () => JSON.parse(store.get("previewPeople") || "[]");
+const key = name => name.trim().toLowerCase();
+// Usernames made in this browser, so their owner can come back to them.
+const USERS = connected ? "users" : "previewUsers", CURRENT = connected ? "current" : "previewCurrent";
+const users = () => JSON.parse(store.get(USERS) || "{}");
+function remember(p){const u = users(); u[key(p.name)] = p; store.set(USERS,JSON.stringify(u)); store.set(CURRENT,key(p.name))}
+function forget(p){const u = users(); delete u[key(p.name)]; store.set(USERS,JSON.stringify(u)); store.set(CURRENT,"")}
+
+async function call(path,body,prefer){
+  const headers = {apikey:SUPABASE_KEY.trim()};
+  if(body){headers["Content-Type"] = "application/json"; headers.Prefer = prefer}
+  const r = await fetch(API+path,{method:body?"POST":"GET",headers,body:body&&JSON.stringify(body)});
+  const text = await r.text();
+  if(!r.ok){
+    const err = new Error(text);
+    try{err.code = JSON.parse(text).code}catch{}
+    throw err;
+  }
+  return text ? JSON.parse(text) : null;
+}
+async function loadPeople(){
+  if(!connected) return preview();
+  const all = [];
+  for(;;){
+    let path = `people?select=id,name,picks(id,song_1,song_2,song_3)&order=id.desc&limit=${BATCH}`;
+    if(all.length) path += `&id=lt.${all[all.length-1].id}`;
+    const rows = await call(path);
+    all.push(...rows.map(({picks,...p}) => {
+      const k = Array.isArray(picks) ? picks[0] : picks;
+      return k ? {...p,pick:k.id,song_1:k.song_1,song_2:k.song_2,song_3:k.song_3} : p;
+    }));
+    if(rows.length < BATCH) return all;
+  }
+}
+async function addPerson(name){
+  if(!connected){
+    const all = preview();
+    if(all.some(p => key(p.name)===key(name))) throw Object.assign(new Error("taken"),{code:"23505"});
+    const p = {id:Date.now(),name};
+    store.set("previewPeople",JSON.stringify([p,...all]));
+    return p;
+  }
+  return (await call("people?select=id,name",{name},"return=representation"))[0];
+}
+async function saveSongs(songs){
+  if(!connected){
+    store.set("previewPeople",JSON.stringify(preview().map(p => p.id===me.id ? {...p,...songs,pick:Date.now()} : p)));
+    return;
+  }
+  await call("picks",{person_id:me.id,...songs},"return=minimal");
+}
+// Show a change on both pages at once, before the next load confirms it.
+function putPerson(p){
+  const at = people.findIndex(x=>x.id===p.id);
+  if(at<0) people = [p,...people]; else people = people.map(x=>x.id===p.id ? {...x,...p} : x);
+  drawLists();
+}
+async function refresh(){
+  const mine = ++loadNo;
+  if(!people.length){status = "loading"; drawLists()}
+  try{
+    const rows = await loadPeople();
+    if(mine!==loadNo) return;
+    people = rows; status = "ready";
+  }catch(e){
+    console.error("Loading failed:",e);
+    if(mine!==loadNo) return;
+    // Keep showing a list that already loaded; only a first load can fail visibly.
+    if(status!=="ready") status = "error";
+  }
+  drawLists();
+}
+
+/* ---------- Shared pieces ---------- */
+const songsOf = p => [p.song_1,p.song_2,p.song_3].map((song,i)=>({song,slot:i+1})).filter(s=>s.song);
+const youtube = song => "https://www.youtube.com/results?search_query=" + encodeURIComponent(song);
+const plain = t => t.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/['’׳"״]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim() || t.trim().toLowerCase();
+function outLink(a,song){a.href = youtube(song); a.target = "_blank"; a.rel = "noopener"; return a}
+
+function drawTape(p){
+  const el = make("article","tape"), label = make("div","label"), top = make("div","top");
+  const owner = make("div","owner bidi cut",p.name), reels = make("div","window");
+  owner.dir = "auto"; owner.title = p.name; reels.innerHTML = REEL + REEL;
+  top.append(owner,reels); label.append(top,make("div","stripe")); el.append(label);
+  el.dataset.person = p.id; el.tabIndex = -1;
+  const songs = songsOf(p);
+  if(songs.length){
+    const ol = make("ol","tracks");
+    songs.forEach(({song,slot})=>{
+      const li = make("li"), a = outLink(make("a","song-link"),song), t = make("span","bidi cut",song);
+      t.dir = "auto"; a.title = song; a.append(t); a.insertAdjacentHTML("beforeend",PLAY);
+      li.append(make("span","num",slot),a); ol.append(li);
+    });
+    label.append(ol);
+  }else label.append(make("p","none",TEXT[lang].none));
+  return el;
+}
+function drawState(box,kind,textKey,actionKey,action){
+  box.replaceChildren();
+  if(!kind) return;
+  const el = make("div","state "+kind);
+  el.innerHTML = `<div class="blank" aria-hidden="true"><div><div class="stripe"></div><div class="window">${REEL}${REEL}</div></div></div>`;
+  el.append(make("p","",TEXT[lang][textKey]));
+  if(action){const b = make("button","ghost",TEXT[lang][actionKey]); b.type = "button"; b.onclick = action; el.append(b)}
+  box.append(el);
+}
+function drawLists(){drawTapes(); drawSongs()}
+
+/* ---------- Tapes page ---------- */
+function drawTapes(){
+  const box = $("tapesState");
+  $("grid").replaceChildren(...people.slice(0,tapesShown).map(drawTape));
+  if(found) $("grid").querySelector(`[data-person="${found}"]`)?.classList.add("found");
+  $("moreTapes").hidden = people.length <= tapesShown;
+  if(people.length) drawState(box);
+  else if(status==="loading") drawState(box,"loading","loading");
+  else if(status==="error") drawState(box,"error","loadFail","retry",refresh);
+  else drawState(box,"empty","empty");
+}
+$("moreTapes").onclick = () => {tapesShown += TAPES_STEP; drawTapes()};
+
+function jumpToTape(id){
+  const at = people.findIndex(p=>p.id===id);
+  if(at<0) return;
+  if(at>=tapesShown){tapesShown = at+1; drawTapes()}
+  jump = id; location.hash = "#/";
+}
+function showJump(){
+  const el = $("grid").querySelector(`[data-person="${jump}"]`);
+  jump = null;
+  if(!el) return false;
+  document.querySelectorAll(".found").forEach(e=>e.classList.remove("found"));
+  el.classList.add("found"); el.focus({preventScroll:true}); el.scrollIntoView({block:"center"});
+  found = el.dataset.person; clearTimeout(glow);
+  glow = setTimeout(()=>{found = null; document.querySelectorAll(".found").forEach(e=>e.classList.remove("found"))},3000);
+  return true;
+}
+
+/* ---------- All Songs page ---------- */
+function allSongs(){
+  const list = people.flatMap(p=>songsOf(p).map(s=>({...s,person:p.id,name:p.name,pick:p.pick ?? p.id,plain:plain(s.song)})));
+  const pickers = new Map();
+  list.forEach(s=>{if(!pickers.has(s.plain)) pickers.set(s.plain,new Set()); pickers.get(s.plain).add(s.person)});
+  list.forEach(s=>s.times = pickers.get(s.plain).size);
+  return list;
+}
+function drawSong(s){
+  const T = TEXT[lang], li = make("li","row");
+  const slot = make("span","slot",s.slot); slot.setAttribute("role","img"); slot.setAttribute("aria-label",T.track(s.slot));
+  const body = make("div","bidi"), title = make("div","title bidi",s.song), meta = make("div","meta");
+  title.dir = "auto";
+  const who = make("button","who"), name = make("b","cut",s.name);
+  who.type = "button"; name.dir = "auto"; who.append(make("span","",T.pickedBy),name); who.onclick = () => jumpToTape(s.person);
+  meta.append(who); if(s.times>1) meta.append(make("span","times",T.times(s.times)));
+  body.append(title,meta);
+  const play = outLink(make("a","play"),s.song); play.innerHTML = PLAY; play.setAttribute("aria-label",T.playSong(s.song));
+  li.append(slot,body,play);
+  return li;
+}
+function drawSongs(){
+  const all = allSongs(), want = $("search").value.trim() ? plain($("search").value) : "";
+  const az = new Intl.Collator(lang==="he" ? ["he","en"] : ["en","he"],{sensitivity:"base",numeric:true}).compare;
+  const order = {
+    new:(a,b)=>b.pick-a.pick || a.slot-b.slot,
+    user:(a,b)=>az(a.name,b.name) || a.person-b.person || a.slot-b.slot,
+    az:(a,b)=>az(a.plain,b.plain) || b.pick-a.pick
+  }[$("sort").value];
+  const list = all.filter(s=>!want || s.plain.includes(want) || plain(s.name).includes(want)).sort(order);
+  $("songs").replaceChildren(...list.slice(0,songsShown).map(drawSong));
+  $("sheet").hidden = !list.length;
+  $("moreSongs").hidden = list.length <= songsShown;
+  $("songTools").hidden = !all.length;
+  $("count").textContent = all.length ? TEXT[lang].count(list.length,all.length) : "";
+  const box = $("songsState");
+  if(list.length) drawState(box);
+  else if(all.length) drawState(box,"empty","noMatch","clear",()=>{$("search").value = ""; resetSongs(); $("search").focus()});
+  else if(status==="loading") drawState(box,"loading","loading");
+  else if(status==="error") drawState(box,"error","loadFail","retry",refresh);
+  else drawState(box,"empty","noSongs","goTapes",()=>{location.hash = "#/"});
+}
+function resetSongs(){songsShown = SONGS_STEP; drawSongs()}
+$("search").addEventListener("input",resetSongs);
+$("sort").addEventListener("change",resetSongs);
+$("moreSongs").onclick = () => {songsShown += SONGS_STEP; drawSongs()};
+
+/* ---------- Pages (hash addresses, so refreshing never gives a 404) ---------- */
+const pageNow = () => location.hash.replace(/\/+$/,"")==="#/songs" ? "songs" : "tapes";
+const scrolls = {tapes:0,songs:0};
+let page = pageNow();
+history.scrollRestoration = "manual";
+function showPage(){
+  const songs = !!me && page==="songs";
+  $("tabs").hidden = !me;
+  $("tapesPage").hidden = songs; $("songsPage").hidden = !songs;
+  [["tabTapes",!songs],["tabSongs",songs]].forEach(([id,on])=>on ? $(id).setAttribute("aria-current","page") : $(id).removeAttribute("aria-current"));
+  document.title = songs ? `${TEXT[lang].allSongs} | ${TEXT[lang].brand}` : TEXT[lang].title;
+}
+addEventListener("scroll",()=>{if(page===pageNow()) scrolls[page] = scrollY},{passive:true});
+addEventListener("hashchange",()=>{
+  page = pageNow(); showPage();
+  if(!me) return;
+  if(!(jump!==null && showJump())){
+    $(page==="songs" ? "songsTitle" : "tapesTitle").focus({preventScroll:true});
+    scrollTo(0,scrolls[page]);
+  }
+  refresh();
+});
+
+/* ---------- Language ---------- */
+function setGate(k){gateKey=k; $("gateMsg").textContent = k ? TEXT[lang][k] : ""; $("gateMsg").classList.toggle("bad",!!k)}
+function setMsg(k){msgKey=k; $("msg").textContent = k ? TEXT[lang][k] : ""; $("msg").classList.toggle("bad",!!k)}
+const fitDir = e => {e.dir = e.value ? "auto" : document.documentElement.dir};
+function setLang(l){
+  lang = l; store.set("lang",l);
+  document.documentElement.lang = l;
+  document.documentElement.dir = l==="he" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent = TEXT[l][e.dataset.t]);
+  document.querySelectorAll("[data-p]").forEach(e=>{e.placeholder = TEXT[l][e.dataset.p]; fitDir(e)});
+  $("name").setAttribute("aria-label",TEXT[l].name);
+  document.querySelectorAll(".song").forEach((e,i)=>e.setAttribute("aria-label",`${TEXT[l].song1} ${i+1}`));
+  $("lang").textContent = TEXT[l].other; $("lang").lang = l==="he" ? "en" : "he";
+  setMsg(msgKey); setGate(gateKey); showPage(); drawLists();
+  if(me && me.song_1) $("mine").replaceChildren(drawTape(me));
+}
+$("lang").onclick = () => setLang(lang==="en" ? "he" : "en");
+
+let turn = 0;
+document.addEventListener("input",e=>{
+  if(e.target.matches("[data-p]")) fitDir(e.target);
+  turn += 30;
+  document.querySelectorAll(".reels").forEach(w=>w.style.setProperty("--turn",turn+"deg"));
+  if(msgKey) setMsg("");
+  if(gateKey) setGate("");
+});
+
+/* ---------- Username ---------- */
+function showGate(k=""){
+  me = null; store.set(CURRENT,"");
+  $("app").hidden = true; $("gate").hidden = false;
+  $("gate").reset(); fitDir($("name")); setGate(k); showPage();
+}
+function enter(person,isNew){
+  me = person; remember(me);
+  $("gate").hidden = true; $("app").hidden = false;
+  document.querySelector(".me").textContent = me.name;
+  $("form").reset(); document.querySelectorAll(".song").forEach(fitDir); setMsg("");
+  showMine(); showPage();
+  if(isNew) putPerson(me);
+  refresh();
+}
+function showMine(){
+  const saved = !!me.song_1;
+  $("form").hidden = saved; $("done").hidden = !saved;
+  $("mine").replaceChildren(...(saved ? [drawTape(me)] : []));
+}
+$("gate").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const name = $("name").value.trim();
+  if(!name){setGate("needName"); $("name").focus(); return}
+  const known = users()[key(name)];
+  if(known){enter(known); return}
+  setGate(""); $("join").disabled = true; $("join").textContent = TEXT[lang].joining;
+  try{enter(await addPerson(name),true)}
+  catch(err){console.error("Joining failed:",err); setGate(err.code==="23505" ? "taken" : "joinFail")}
+  $("join").disabled = false; $("join").textContent = TEXT[lang].join;
+});
+$("switch").onclick = () => {showGate(); scrollTo(0,0); $("name").focus()};
+
+/* ---------- Songs ---------- */
+$("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const boxes = [...document.querySelectorAll(".song")];
+  const list = boxes.map(b=>b.value.trim()).filter(Boolean);
+  if(!list.length){setMsg("needSong"); boxes[0].focus(); return}
+  const songs = {song_1:list[0],song_2:list[1]||null,song_3:list[2]||null};
+  setMsg(""); $("go").disabled = true; $("go").textContent = TEXT[lang].saving;
+  try{
+    await saveSongs(songs);
+    me = {...me,...songs}; remember(me);
+    showMine(); $("mine").firstChild.classList.add("fresh");
+    putPerson({...me,pick:Number.MAX_SAFE_INTEGER});
+    refresh();
+  }catch(err){
+    console.error("Saving failed:",err);
+    if(err.code==="23503"){forget(me); showGate("gone")}  // person deleted from the database
+    else setMsg("saveFail");
+  }
+  $("go").disabled = false; $("go").textContent = TEXT[lang].save;
+});
+
+$("setup").hidden = connected;
+const last = users()[store.get(CURRENT)];
+setLang(lang);
+if(last) enter(last); else showGate();
+</script>
+</body>
+</html>
