@@ -38,65 +38,60 @@ h2{font-size:clamp(2.6rem,9vw,4rem)}
 .setup{background:var(--yellow);color:var(--ink);padding:12px 16px;border-radius:6px;margin:0 0 24px}
 
 /* Cassette */
-.tape{position:relative;background:var(--shell,var(--tomato));color:var(--ink);border-radius:12px;padding:8px 8px 0;overflow:hidden}
-.label{background:var(--paper);border-radius:7px;padding:8px 12px 6px}
-.owner{font-weight:600;font-size:1.12rem;overflow-wrap:anywhere}
-.tracks{list-style:none;margin:4px 0 0;padding:0}
-.tracks li{display:flex;gap:10px;align-items:center;border-bottom:1.5px solid var(--rule)}
-.tracks li:last-child{border-bottom:0}
+.tape{background:var(--shell,var(--tomato));color:var(--ink);border-radius:10px;padding:5px}
+.label{background:var(--paper);border-radius:6px;padding:4px 8px}
+.top{display:flex;align-items:center;gap:8px;min-height:30px}
+.owner{flex:1;min-width:0;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.window{flex:none;display:flex;justify-content:space-between;align-items:center;width:44px;background:var(--ink);border-radius:99px;padding:3px 4px}
+.reel{width:12px;height:12px;flex:none;transform:rotate(var(--turn,0deg));transition:transform .45s ease-out}
+.tracks{list-style:none;margin:0;padding:0}
+.tracks li{display:flex;gap:8px;align-items:center;border-top:1.5px solid var(--rule)}
 .tracks li>span{flex:none;width:1ch}
-.song-btn{flex:1;display:flex;align-items:center;gap:10px;min-width:0;min-height:50px;margin:0 -6px;padding:6px;border:0;border-radius:6px;background:none;text-align:start;cursor:pointer}
+.song-btn{flex:1;display:flex;align-items:center;gap:6px;min-width:0;min-height:44px;margin:0 -4px;padding:4px;border:0;border-radius:6px;background:none;text-align:start;line-height:1.25;font-size:.95rem;cursor:pointer}
 .song-btn b{flex:1;min-width:0;font-weight:400;overflow-wrap:anywhere}
-.song-btn svg{flex:none;width:30px;height:30px}
+.song-btn svg{flex:none;width:24px;height:24px}
 .song-btn:hover,.song-btn.on{background:#e6eaff}
 .song-btn:focus-visible{outline-color:var(--cobalt);outline-offset:-2px}
-.deck{display:flex;justify-content:center;padding:6px 0}
-.window{display:flex;justify-content:space-between;align-items:center;width:96px;background:var(--ink);border-radius:99px;padding:3px 6px}
-.reel{width:18px;height:18px;flex:none;transform:rotate(var(--turn,0deg));transition:transform .45s ease-out}
-.foot{display:none;height:10px;width:50%;margin:0 auto;background:rgba(21,18,61,.2);clip-path:polygon(6% 0,94% 0,100% 100%,0 100%)}
 
 /* Form tape */
-.big{padding:12px 12px 0;border-radius:16px}
-.big .window{width:132px;padding:4px 8px}
-.big .reel{width:26px;height:26px}
-.big .foot{display:block}
-.big input{flex:1;width:100%;min-width:0;min-height:54px;border:0;background:none;padding:4px 2px;border-radius:4px}
+.big{padding:7px;border-radius:12px}
+.big .label{padding:4px 12px}
+.big .window{width:58px;padding:4px 5px}
+.big .reel{width:17px;height:17px}
+.big input{flex:1;width:100%;min-width:0;min-height:46px;border:0;background:none;padding:4px 2px;border-radius:4px}
 .big input::placeholder{color:#666489;opacity:1}
 .big input:focus-visible{outline-offset:-1px;outline-color:var(--cobalt)}
-.big .name{font-weight:600;font-size:1.2rem;border-bottom:3px solid var(--ink);border-radius:4px 4px 0 0}
-.go{display:block;width:100%;margin-top:16px;min-height:64px;border:0;border-radius:12px;background:var(--yellow);color:var(--ink);font:700 2.3rem/1 var(--display);cursor:pointer}
+.big .name{font-weight:600;font-size:1.1rem}
+.go{display:block;width:100%;margin-top:12px;min-height:54px;border:0;border-radius:12px;background:var(--yellow);color:var(--ink);font:700 2rem/1 var(--display);cursor:pointer}
 .go:hover{background:#ffd65c}.go:active{transform:translateY(2px)}
 .go:disabled{opacity:.65;cursor:default}
 .msg{min-height:1.5em;margin:12px 0 0}
 .msg.bad{background:var(--paper);color:#a81313;padding:10px 14px;border-radius:6px}
-.gate{max-width:430px}
-.me{border-bottom:3px solid var(--ink);padding:8px 2px;font-size:1.2rem}
-.none{margin:6px 0 0;color:#5a5880}
-#mine{margin-top:18px}
+.gate,.maker{max-width:380px}
+.me{font-size:1.1rem}
+.none{margin:0 0 4px;font-size:.95rem;color:#5a5880}
+#mine{margin-top:14px;max-width:240px}
 .done p{font-size:1.06rem;margin:14px 0 0}
 
 /* List */
 .shelf{margin-top:56px}
-.grid{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));align-items:start}
+.grid{display:grid;gap:10px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));align-items:start}
 .note{font-size:1.06rem;margin:18px 0 0}
 .more{margin-top:24px;min-height:52px;padding:8px 22px;border:2px solid #fff;border-radius:12px;background:none;font:700 1.7rem/1 var(--display);cursor:pointer}
 /* Player */
-.player{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
-.player-in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
-.cover{width:60px;height:60px;border-radius:6px;object-fit:cover;flex:none}
-.what{flex:1;min-width:0;line-height:1.3}
-.what strong,.what span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.round{flex:none;width:54px;height:54px;border:0;border-radius:50%;background:var(--yellow);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.round svg{width:24px;height:24px}
-.close{background:none;color:#fff}
-.links{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px}
+.player{position:fixed;inset:auto 0 0;z-index:5;background:var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.player-in{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.screen{flex:1 1 300px;max-width:400px;aspect-ratio:16/9;min-height:200px;border:0;border-radius:6px;background:#000}
+.what{flex:1 1 220px;min-width:0;line-height:1.35}
+.what strong,.what>span{display:block;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
 .links button,.links a{background:none;border:0;padding:0;min-height:44px;display:inline-flex;align-items:center;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.playing-now{padding-bottom:180px}
+.playing-now{padding-bottom:380px}
 .fresh{animation:insert .7s cubic-bezier(.2,.9,.3,1.15)}
 @keyframes insert{from{transform:translateY(-70px) rotate(-4deg)}}
 [hidden]{display:none!important}
 @media(min-width:900px){
-  .cols{display:grid;grid-template-columns:minmax(360px,430px) 1fr;gap:56px;align-items:start}
+  .cols{display:grid;grid-template-columns:minmax(300px,360px) 1fr;gap:56px;align-items:start}
   .maker{position:sticky;top:24px}
   .shelf{margin-top:0}
 }
@@ -114,9 +109,7 @@ h2{font-size:clamp(2.6rem,9vw,4rem)}
 
   <form id="gate" class="gate" novalidate hidden>
     <div class="tape big">
-      <div class="label"><input class="name" id="name" maxlength="40" dir="auto" autocomplete="nickname" data-p="name"></div>
-      <div class="deck"><div class="window reels"></div></div>
-      <div class="foot"></div>
+      <div class="label"><div class="top"><input class="name" id="name" maxlength="40" dir="auto" autocomplete="nickname" data-p="name"><div class="window reels"></div></div></div>
     </div>
     <button class="go" id="join" data-t="join"></button>
     <p class="msg" id="gateMsg" role="alert"></p>
@@ -127,15 +120,13 @@ h2{font-size:clamp(2.6rem,9vw,4rem)}
       <form id="form" novalidate>
         <div class="tape big">
           <div class="label">
-            <div class="owner me" dir="auto"></div>
+            <div class="top"><div class="owner me" dir="auto"></div><div class="window reels"></div></div>
             <ol class="tracks">
               <li><span>1</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song1"></li>
               <li><span>2</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song2"></li>
               <li><span>3</span><input class="song" maxlength="120" dir="auto" autocomplete="off" data-p="song3"></li>
             </ol>
           </div>
-          <div class="deck"><div class="window reels"></div></div>
-          <div class="foot"></div>
         </div>
         <button class="go" id="go" data-t="save"></button>
         <p class="msg" id="msg" role="alert"></p>
@@ -159,36 +150,34 @@ h2{font-size:clamp(2.6rem,9vw,4rem)}
 
 <section class="player" id="player" hidden>
   <div class="player-in">
-    <img class="cover" id="cover" alt="" hidden>
-    <div class="what" role="status"><strong id="pTitle" dir="auto"></strong><span id="pArtist" dir="auto"></span></div>
-    <button class="round" id="toggle" type="button"></button>
-    <button class="round close" id="close" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
-    <div class="links">
-      <span id="clip" data-t="clip"></span>
-      <button id="next" type="button" data-t="other_song"></button>
-      <a id="full" target="_blank" rel="noopener" data-t="full"></a>
-      <a id="yt" target="_blank" rel="noopener" data-t="yt"></a>
+    <iframe class="screen" id="screen" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden></iframe>
+    <div class="what">
+      <div role="status"><strong id="pTitle" dir="auto"></strong><span id="pArtist" dir="auto"></span></div>
+      <div class="links">
+        <button id="next" type="button" data-t="other_song"></button>
+        <a id="yt" target="_blank" rel="noopener" data-t="yt"></a>
+        <button id="close" type="button" data-t="close"></button>
+      </div>
     </div>
   </div>
-  <audio id="audio" preload="none"></audio>
 </section>
 
 <script>
 const TEXT = {
   en:{title:"Three songs you love",intro:"Enter a username, add up to three favourites in Hebrew or English, and see what everyone else picked.",
     setup:"Preview mode: Supabase isn't connected yet, so everything is saved only in this browser.",
-    name:"Your username",join:"Come in",joining:"Coming in…",taken:"That username is taken. Try another one.",joinFail:"You weren't added. Check your connection and try again.",gone:"That username was removed from the list. Enter one again.",switch:"Switch user",none:"No songs yet",finding:"Finding the song…",notFound:"No match for this song.",cantPlay:"This song has no sample to play.",clip:"30-second sample",full:"Full song on Deezer",other_song:"Not this one? Try the next",yt:"Look on YouTube",play:"Play",pause:"Pause",close:"Close",song1:"Song and artist",song2:"Another one, if you like",song3:"And one more",
+    name:"Your username",join:"Come in",joining:"Coming in…",taken:"That username is taken. Try another one.",joinFail:"You weren't added. Check your connection and try again.",gone:"That username was removed from the list. Enter one again.",switch:"Switch user",none:"No songs yet",finding:"Finding the song…",notFound:"The song didn't load here. You can open it on YouTube.",other_song:"Not this one? Try the next",yt:"Open on YouTube",close:"Close",song1:"Song and artist",song2:"Another one, if you like",song3:"And one more",
     save:"Save my tape",saving:"Saving…",needName:"Write a username first.",needSong:"Write at least one song.",
     saveFail:"Your tape wasn't saved. Check your connection and try again.",
-    doneTitle:"Your tape is saved",doneText:"Everyone can see it in the list. Tap any song to hear it.",
+    doneTitle:"Your tape is saved",doneText:"Everyone can see it in the list. Tap any song to play it.",
     listTitle:"Who's here",loading:"Loading the list…",empty:"Nobody is here yet.",
     loadFail:"The list didn't load. Refresh the page to try again.",more:"Show more people",other:"עברית"},
   he:{title:"שלושה שירים שאהבתם",intro:"בוחרים שם משתמש, מוסיפים עד שלושה שירים אהובים בעברית או באנגלית, ורואים מה כולם בחרו.",
     setup:"מצב תצוגה מקדימה: Supabase עדיין לא מחובר, ולכן הכול נשמר רק בדפדפן הזה.",
-    name:"שם משתמש",join:"כניסה",joining:"נכנסים…",taken:"שם המשתמש הזה תפוס. נסו שם אחר.",joinFail:"לא הצלחנו להוסיף אותך. בדקו את החיבור ונסו שוב.",gone:"שם המשתמש הזה הוסר מהרשימה. צריך להזין שם שוב.",switch:"החלפת משתמש",none:"עדיין אין שירים",finding:"מחפש את השיר…",notFound:"לא נמצא שיר מתאים.",cantPlay:"אין לשיר הזה קטע להשמעה.",clip:"קטע של 30 שניות",full:"השיר המלא ב-Deezer",other_song:"לא השיר הנכון? לשיר הבא",yt:"חיפוש ביוטיוב",play:"ניגון",pause:"השהיה",close:"סגירה",song1:"שיר ואמן",song2:"עוד אחד, אם בא לך",song3:"ועוד אחד",
+    name:"שם משתמש",join:"כניסה",joining:"נכנסים…",taken:"שם המשתמש הזה תפוס. נסו שם אחר.",joinFail:"לא הצלחנו להוסיף אותך. בדקו את החיבור ונסו שוב.",gone:"שם המשתמש הזה הוסר מהרשימה. צריך להזין שם שוב.",switch:"החלפת משתמש",none:"עדיין אין שירים",finding:"מחפש את השיר…",notFound:"השיר לא נטען כאן. אפשר לפתוח אותו ביוטיוב.",other_song:"לא השיר הנכון? לשיר הבא",yt:"פתיחה ביוטיוב",close:"סגירה",song1:"שיר ואמן",song2:"עוד אחד, אם בא לך",song3:"ועוד אחד",
     save:"שמירת הקלטת",saving:"שומר…",needName:"צריך לכתוב שם משתמש.",needSong:"צריך לכתוב לפחות שיר אחד.",
     saveFail:"הקלטת לא נשמרה. בדקו את החיבור ונסו שוב.",
-    doneTitle:"הקלטת נשמרה",doneText:"כולם יכולים לראות אותה ברשימה. לחיצה על שיר משמיעה אותו.",
+    doneTitle:"הקלטת נשמרה",doneText:"כולם יכולים לראות אותה ברשימה. לחיצה על שיר מנגנת אותו.",
     listTitle:"מי כאן",loading:"טוען את הרשימה…",empty:"אין כאן עדיין אף אחד.",
     loadFail:"הרשימה לא נטענה. רעננו את הדף כדי לנסות שוב.",more:"עוד אנשים",other:"English"}
 };
@@ -252,98 +241,55 @@ async function saveSongs(songs){
   await call("picks",{person_id:me.id,...songs},"return=minimal");
 }
 
-/* ---------- Finding and playing the original song (Deezer) ---------- */
+/* ---------- Finding and playing the song (YouTube) ---------- */
 const PLAY_DOT = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="#2340d6"/><path d="M12 9l9 6-9 6z" fill="#fffef8"/></svg>';
-const ICON = {play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>',
-  pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h5v18H5zM14 3h5v18h-5z" fill="currentColor"/></svg>'};
-const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
-const NOT_ORIGINAL = ["karaoke","cover","remix","tribute","instrumental","live","sped","slowed","nightcore","lullaby","made famous","in the style of","קריוקי","קאבר","רמיקס","גרסת כיסוי","אינסטרומנטלי","הופעה חיה","לייב","מחווה"];
-const audio = $("audio");
-let matches = [], matchAt = 0, playerKey = "", request = 0;
+let matches = [], matchAt = 0, playerKey = "", asked = "", request = 0;
 
-const clean = t => t.normalize("NFKD").replace(/\p{M}/gu,"").toLowerCase().replace(/['’׳"״]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim();
-const words = t => clean(t).split(" ").filter(w => w && w!=="by");
-
-function askDeezer(q){
-  return new Promise((ok,fail)=>{
-    const cb = "dz" + Date.now() + Math.random().toString(36).slice(2,7), tag = document.createElement("script");
-    const end = () => {clearTimeout(timer); tag.remove(); window[cb] = () => {}};
-    const timer = setTimeout(()=>{end(); fail(new Error("Deezer timed out"))},9000);
-    window[cb] = d => {end(); d.error ? fail(new Error(d.error.message)) : ok(d.data || [])};
-    tag.onerror = () => {end(); fail(new Error("Deezer did not load"))};
-    tag.src = `https://api.deezer.com/search?limit=40&output=jsonp&callback=${cb}&q=${encodeURIComponent(q)}`;
-    document.head.append(tag);
-  });
-}
-// Best match first: the right words, not a cover or remix, then the most popular.
-function rankSongs(query,tracks){
-  const want = words(query), q = ` ${clean(query)} `, seen = new Set();
-  return tracks.map(t=>{
-    const title = words(t.title), all = new Set([...title,...words(t.artist.name)]);
-    const hit = want.filter(w=>all.has(w)).length / (want.length || 1);
-    const extra = title.filter(w=>!want.includes(w)).length / (title.length || 1);
-    const label = ` ${clean(t.title+" "+t.artist.name+" "+t.album.title)} `;
-    const copy = NOT_ORIGINAL.some(b => label.includes(` ${clean(b)} `) && !q.includes(` ${clean(b)} `));
-    return {t,hit,score:hit*100 - extra*30 - (copy?60:0) + Math.min(t.rank/1e6,1)*35};
-  }).filter(x=>x.hit>=.6).sort((a,b)=>b.score-a.score)
-    .filter(({t})=>{const k = clean(t.title)+"|"+clean(t.artist.name); return !seen.has(k) && seen.add(k)})
-    .map(x=>x.t);
+async function findVideos(person,slot){
+  if(!connected) return [];
+  const r = await fetch(API.replace("/rest/v1/","/functions/v1/find-song"),{method:"POST",
+    headers:{apikey:SUPABASE_KEY.trim(),"Content-Type":"application/json"},body:JSON.stringify({person_id:person,slot})});
+  const data = await r.json();
+  if(!r.ok) throw new Error(data.error);
+  return data.videos;
 }
 function paintPlayer(){
-  const t = matches[matchAt], T = TEXT[lang];
-  $("pTitle").textContent = t ? t.title : T[playerKey] || "";
-  $("pArtist").textContent = t ? (playerKey ? T[playerKey] : t.artist.name) : $("player").dataset.query;
-  $("cover").hidden = !t; if(t) $("cover").src = t.album.cover_medium;
-  $("toggle").hidden = !t || !t.preview;
-  $("clip").hidden = !t || !t.preview;
+  const v = matches[matchAt];
+  $("pTitle").textContent = v ? v.title : asked;
+  $("pArtist").textContent = v ? v.channel : TEXT[lang][playerKey] || "";
+  $("screen").hidden = !v;
   $("next").hidden = matches.length < 2;
-  $("full").hidden = !t; if(t) $("full").href = t.link;
-  $("yt").hidden = !!t || playerKey!=="notFound";
-  $("yt").href = "https://www.youtube.com/results?search_query=" + encodeURIComponent($("player").dataset.query);
-  const state = audio.paused ? "play" : "pause";
-  $("toggle").innerHTML = ICON[state]; $("toggle").setAttribute("aria-label",T[state]);
-  $("close").setAttribute("aria-label",T.close);
+  $("yt").hidden = playerKey==="finding";
+  $("yt").href = v ? "https://www.youtube.com/watch?v=" + encodeURIComponent(v.id)
+                   : "https://www.youtube.com/results?search_query=" + encodeURIComponent(asked);
 }
 function startMatch(){
-  const t = matches[matchAt];
-  playerKey = t.preview ? "" : "cantPlay";
-  if(t.preview){audio.src = t.preview; audio.play().catch(()=>paintPlayer())} else audio.pause();
+  playerKey = "";
+  $("screen").src = `https://www.youtube.com/embed/${encodeURIComponent(matches[matchAt].id)}?autoplay=1&playsinline=1&rel=0`;
   paintPlayer();
 }
-async function playSong(song,button){
+function stopVideo(){$("screen").src = "about:blank"; document.querySelectorAll(".song-btn.on").forEach(b=>b.classList.remove("on"))}
+async function playSong(song,person,slot,button){
   const mine = ++request;
-  // Tablets only allow sound that starts inside the tap itself, so wake the player now.
-  audio.src = SILENCE; audio.play().catch(()=>{});
-  document.querySelectorAll(".song-btn.on").forEach(b=>b.classList.remove("on"));
-  button.classList.add("on");
-  matches = []; matchAt = 0; playerKey = "finding";
-  $("player").dataset.query = song; $("player").hidden = false; document.body.classList.add("playing-now");
+  stopVideo(); button.classList.add("on");
+  matches = []; matchAt = 0; playerKey = "finding"; asked = song;
+  $("player").hidden = false; document.body.classList.add("playing-now");
   paintPlayer();
-  try{
-    const found = rankSongs(song,await askDeezer(words(song).join(" ")));
-    if(mine!==request) return;
-    matches = found;
-  }catch(e){
-    console.error("Song search failed:",e);
-    if(mine!==request) return;
-  }
-  if(matches.length) startMatch(); else {playerKey = "notFound"; audio.pause(); paintPlayer()}
+  let found = [];
+  try{found = await findVideos(person,slot)}catch(e){console.error("Song search failed:",e)}
+  if(mine!==request) return;
+  matches = found;
+  if(matches.length) startMatch(); else {playerKey = "notFound"; paintPlayer()}
 }
 $("next").onclick = () => {matchAt = (matchAt+1) % matches.length; startMatch()};
-$("toggle").onclick = () => audio.paused ? audio.play().catch(()=>{}) : audio.pause();
-$("close").onclick = () => {
-  request++; audio.pause(); $("player").hidden = true; document.body.classList.remove("playing-now");
-  document.querySelectorAll(".song-btn.on").forEach(b=>b.classList.remove("on"));
-};
-["play","pause","ended"].forEach(e=>audio.addEventListener(e,paintPlayer));
+$("close").onclick = () => {request++; stopVideo(); $("player").hidden = true; document.body.classList.remove("playing-now")};
 
 /* ---------- Screen ---------- */
 function drawTape(t){
   const el = document.createElement("article");
   el.className = "tape";
   el.style.setProperty("--shell",`var(--${COLORS[t.id % COLORS.length]})`);
-  el.innerHTML = `<div class="label"><div class="owner" dir="auto"></div><ol class="tracks"></ol></div>
-    <div class="deck"><div class="window">${REEL}${REEL}</div></div><div class="foot"></div>`;
+  el.innerHTML = `<div class="label"><div class="top"><div class="owner" dir="auto"></div><div class="window">${REEL}${REEL}</div></div><ol class="tracks"></ol></div>`;
   el.querySelector(".owner").textContent = t.name;
   [t.song_1,t.song_2,t.song_3].filter(Boolean).forEach((song,i)=>{
     const li = document.createElement("li"), n = document.createElement("span"), b = document.createElement("button");
@@ -351,7 +297,7 @@ function drawTape(t){
     b.type = "button"; b.className = "song-btn";
     b.innerHTML = '<b dir="auto"></b>' + PLAY_DOT;
     b.firstChild.textContent = song;
-    b.onclick = () => playSong(song,b);
+    b.onclick = () => playSong(song,t.id,i+1,b);
     li.append(n,b); el.querySelector("ol").append(li);
   });
   if(!t.song_1){
